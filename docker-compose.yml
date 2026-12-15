@@ -1,0 +1,43 @@
+name: fabwords
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    container_name: fabwords_vaultwarden
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      DOMAIN: ${DOMAIN:-https://fabwords.fabsterstudio.dev}
+      # Off once the one account exists: `SIGNUPS_ALLOWED=true docker compose up -d` to create it, then plain `up -d`.
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-false}
+      INVITATIONS_ALLOWED: "false"
+      ORG_CREATION_USERS: none
+      EMERGENCY_ACCESS_ALLOWED: "false"
+      SENDS_ALLOWED: "false"
+      PASSWORD_HINTS_ALLOWED: "false"
+      DISABLE_2FA_REMEMBER: "true"
+      AUTHENTICATOR_DISABLE_TIME_DRIFT: "true"
+      TRASH_AUTO_DELETE_DAYS: "30"
+      DISABLE_ICON_DOWNLOAD: "true"
+      ICON_CACHE_TTL: "0"
+      # Caddy sets this one; the default X-Real-IP it does not.
+      IP_HEADER: X-Forwarded-For
+    volumes:
+      - vaultwarden_data:/data
+    networks:
+      - web
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    # journald, not json-file: fail2ban reads failed logins from the journal by container name.
+    # UAT: LOG_DRIVER=json-file, since Docker Desktop has no journald.
+    logging:
+      driver: ${LOG_DRIVER:-journald}
+
+networks:
+  web:
+    external: true
+
+volumes:
+  vaultwarden_data:
