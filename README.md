@@ -1,10 +1,10 @@
-# Fabwords Secure Version
+# Fabwords
 
 ## Description
 
-Fabwords is a personal password manager that only I use, reachable over the internet.
-This is the updated and more secure version of the old Fabwords.
-Hosted on the shared Fabsterstudio VM, behind FabHost's Caddy.
+My personal password manager, replacing the old homemade Fabwords: a locked-down [Vaultwarden](https://github.com/dani-garcia/vaultwarden) (Bitwarden-compatible) for one user, at https://fabwords.fabsterstudio.dev.
+
+`docker-compose.yml` is the whole project. It runs on the shared VM behind FabHost's Caddy (`sites/fabwords.caddy`); FabHost's README has the setup, deploy, update and backup commands. Failed logins are banned by FabHost's fail2ban.
 
 ## Key characteristics
 
@@ -18,13 +18,11 @@ Hosted on the shared Fabsterstudio VM, behind FabHost's Caddy.
 
 ## Notes
 
-- Vaultwarden (Bitwarden-compatible) over a homemade app: reviewed code and fast fixes beat hidden code that only I read.
+- Vaultwarden over a homemade app: reviewed code and fast fixes beat hidden code that only I read.
 - Encryption happens in the browser. The server stores only encrypted items, notes and custom fields included; it sees only the type, dates and counts.
-- Key derivation: Argon2id, with a long random passphrase as master password. Chrome saves the username only, never the master password.
-- Two-factor authentication: TOTP (Microsoft or Google Authenticator).
-- Dependencies (phone, email…) go in a custom text field and are found by search. No organizations or collections, and no emergency access: they add RSA, which a future quantum computer could break.
-- Bitwarden extension on my own computer (no code from the server, phishing check); the web vault elsewhere.
+- Argon2id key derivation, a long random passphrase as master password, TOTP 2FA. Chrome saves the username only.
+- Dependencies (phone, email…) go in the description field, as it allows search. No organizations, collections or emergency access: they add RSA, which a future quantum computer could break.
+- Locked down: sign-ups, invitations, Sends and hints off, admin page disabled (`ADMIN_TOKEN` unset), updated on every release.
 - The exposed-passwords report is safe: only 5 characters of a SHA-1 hash leave the browser.
-- Locked down: sign-ups off, admin page disabled (`ADMIN_TOKEN` unset), updated on every release.
-- Vault timeout short with "Lock", never "Never". PIN unlock only with the master password required on browser restart.
-- Migration: decrypt the old DB locally and import it as Bitwarden JSON. Then revoke the SendGrid key, change the important passwords and delete the old copies.
+
+`docs/build-proposal.md` is the analysis that led here; its homemade design was not built.
