@@ -25,6 +25,7 @@ services:
       IP_HEADER: X-Forwarded-For
     volumes:
       - vaultwarden_data:/data
+      - ./user.vaultwarden.scss.hbs:/data/templates/scss/user.vaultwarden.scss.hbs:ro
     networks:
       - web
     security_opt:

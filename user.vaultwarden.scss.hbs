@@ -1,0 +1,173 @@
+/* Assumes the web vault UI is in French: some selectors and replacement texts are French. */
+
+/* Owner column: always "Me" with one account. */
+th.tw-w-2\/5.lg\:tw-table-cell,
+td:has(> app-org-badge) {
+  display: none !important;
+}
+
+/* Product switcher: only ever lists Password Manager without organizations. */
+product-switcher {
+  display: none;
+}
+
+/* Vault page title, matched on its text. */
+h1[title="Tous les coffres"] {
+  position: relative;
+  visibility: hidden;
+}
+h1[title="Tous les coffres"]::after {
+  content: "Fabwords";
+  position: absolute;
+  left: 0;
+  visibility: visible;
+}
+
+/* Account menu: no help or app download links. */
+a[bitmenuitem][href="https://github.com/dani-garcia/vaultwarden"],
+a[bitmenuitem][href="https://bitwarden.com/download/"] {
+  display: none;
+}
+
+/* Each row is its own nested table, so columns only line up through one shared grid:
+   checkbox | actions | name. The favicon cell is dropped. */
+cdk-virtual-scroll-viewport:has(tr[appvaultcipherrow]) thead tr:has(> th[colspan="2"]),
+tr[appvaultcipherrow] {
+  display: grid;
+  grid-template-columns: 3rem 14rem minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+}
+tr[appvaultcipherrow] {
+  height: 76.5px;
+}
+tr[appvaultcipherrow] > td {
+  height: auto;
+}
+cdk-virtual-scroll-viewport:has(tr[appvaultcipherrow]) thead tr:has(> th[colspan="2"]) > th,
+tr[appvaultcipherrow] > td {
+  grid-row: 1;
+}
+cdk-virtual-scroll-viewport:has(tr[appvaultcipherrow]) thead tr:has(> th[colspan="2"]) > th:first-child,
+tr[appvaultcipherrow] > td:first-child {
+  grid-column: 1;
+}
+cdk-virtual-scroll-viewport:has(tr[appvaultcipherrow]) thead tr:has(> th[colspan="2"]) > th:last-child,
+tr[appvaultcipherrow] > td:last-child {
+  grid-column: 2;
+}
+cdk-virtual-scroll-viewport:has(tr[appvaultcipherrow]) thead tr:has(> th[colspan="2"]) > th:last-child {
+  visibility: hidden;
+}
+cdk-virtual-scroll-viewport:has(tr[appvaultcipherrow]) thead tr:has(> th[colspan="2"]) > th:nth-child(2),
+tr[appvaultcipherrow] > td:has(button[id^="cipher-btn-"]) {
+  grid-column: 3;
+}
+tr[appvaultcipherrow] > td:has(> app-vault-icon) {
+  display: none;
+}
+
+/* Whole row opens the item: the name button's ::after stretches over the row. */
+tr[appvaultcipherrow] {
+  position: relative;
+  transition: none;
+}
+tr[appvaultcipherrow]:hover {
+  background-color: var(--color-bg-brand-softer);
+}
+tr[appvaultcipherrow] button[id^="cipher-btn-"] {
+  position: static;
+}
+tr[appvaultcipherrow] button[id^="cipher-btn-"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+tr[appvaultcipherrow] input[type="checkbox"],
+tr[appvaultcipherrow] td:last-child > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Action buttons always shown, in the flow of their cell instead of a hover overlay. */
+tr[appvaultcipherrow] div:has(> vault-item-copy-actions) {
+  position: static;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+tr[appvaultcipherrow] div:has(> vault-item-copy-actions) button {
+  font-size: 2rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+/* "Ajouter" menu: only Login. Folders are also hidden in the filters, the item form and the item view. */
+.cdk-overlay-pane:has(bit-icon.bwi-globe):has(bit-icon.bwi-folder)
+  :is(button[bitmenuitem]:not(:has(bit-icon.bwi-globe)), bit-menu-divider) {
+  display: none;
+}
+
+/* Filter panel: search, all items, favourites and trash only. The all-items heading stays,
+   renamed "Tout": it is the way back to the full list. */
+[data-testid="filters-header"],
+[data-testid="filters-body"] > .filter:has(#allVaults-filters, #folders-filters, #myFolders-filters, #HeadArchive-filters),
+#allItems-filters > li.filter-option:not(:has(.bwi-star)) {
+  display: none;
+}
+/* The remaining heading's collapse chevron becomes an inert vault icon (bwi-vault). */
+[data-testid="filters-body"] .filter-heading .toggle-button {
+  pointer-events: none;
+}
+[data-testid="filters-body"] .filter-heading .toggle-button i::before {
+  content: "\f106";
+}
+[data-testid="filters-body"] .filter-heading h3 {
+  font-size: 0;
+}
+[data-testid="filters-body"] .filter-heading h3::after {
+  content: "\00a0Tout";
+  font-size: 1rem;
+  display: inline-block;
+  line-height: 1.5rem;
+}
+[data-testid="filters-body"] > div:has(> bit-search) {
+  margin-bottom: 1.75rem;
+}
+[data-testid="filters-body"] bit-search form {
+  height: 3rem;
+}
+
+/* Item form: no folder, TOTP key, master password reprompt, generators, URI match detection
+   or password check. Stored values are kept. */
+bit-form-field:has(bit-select[formcontrolname="folderId"]),
+bit-form-field:has(input[formcontrolname="totp"]),
+bit-form-control:has(input[formcontrolname="reprompt"]),
+[data-testid="generate-username-button"],
+[data-testid="generate-password-button"],
+bit-form-field:has([data-testid="generate-password-button"]) bit-hint,
+[data-testid="toggle-match-detection-button"],
+[data-testid="check-password-button"] {
+  display: none;
+}
+
+/* Item view: no owner, collection or folder details under the name. */
+app-item-details-v2 bit-card > div.tw-flex-col {
+  display: none;
+}
+
+/* Item dialog footer: no archive button, a larger tinted delete button. */
+bit-dialog button[biticonbutton="bwi-archive"] {
+  display: none;
+}
+[data-testid="delete-cipher-btn"] {
+  font-size: 1.75rem;
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--color-bg-danger-soft);
+  border: 1px solid var(--color-border-danger-soft);
+}
+
+/* Quick copy mode (Settings > Appearance): username and password only, no TOTP. */
+bit-item-action:has(> button[appcopyfield="totp"]) {
+  display: none;
+}

@@ -23,6 +23,7 @@ My personal password manager, replacing the old homemade Fabwords: a locked-down
 - Argon2id key derivation, a long random passphrase as master password, TOTP 2FA. Chrome saves the username only.
 - Dependencies (phone, email…) go in the description field, as it allows search. No organizations, collections or emergency access: they add RSA, which a future quantum computer could break.
 - Locked down: sign-ups, invitations, Sends and hints off, admin page disabled (`ADMIN_TOKEN` unset), updated on every release.
+- UI tweaks live in `user.vaultwarden.scss.hbs`, appended to Vaultwarden's own CSS. Its selectors target Bitwarden's markup, so check the vault list after each update.
 - The exposed-passwords report is safe: only 5 characters of a SHA-1 hash leave the browser.
 
 `docs/build-proposal.md` is the analysis that led here; its homemade design was not built.
