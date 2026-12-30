@@ -2,6 +2,7 @@ name: fabwords
 
 services:
   vaultwarden:
+    # Also bump $vaultwarden-version in user.vaultwarden.scss.hbs.
     image: vaultwarden/server:1.37.5
     container_name: fabwords_vaultwarden
     restart: unless-stopped

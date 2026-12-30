@@ -1,5 +1,9 @@
 /* Assumes the web vault UI is in French: some selectors and replacement texts are French. */
 
+/* Shown next to the page title. */
+$latest-change: "30/12/2026";
+$vaultwarden-version: "1.37.5";
+
 /* Owner column: always "Me" with one account. */
 th.tw-w-2\/5.lg\:tw-table-cell,
 td:has(> app-org-badge) {
@@ -13,20 +17,35 @@ product-switcher {
 
 /* Vault page title, matched on its text. */
 h1[title="Tous les coffres"] {
-  position: relative;
-  visibility: hidden;
+  align-items: baseline;
+}
+h1[title="Tous les coffres"] > div {
+  display: none;
+}
+h1[title="Tous les coffres"]::before {
+  content: "Fabwords";
 }
 h1[title="Tous les coffres"]::after {
-  content: "Fabwords";
-  position: absolute;
-  left: 0;
-  visibility: visible;
+  content: "#{$latest-change} · Vaultwarden #{$vaultwarden-version}";
+  margin-left: 0.5rem;
+  color: rgb(var(--color-text-muted));
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
-/* Account menu: no help or app download links. */
-a[bitmenuitem][href="https://github.com/dani-garcia/vaultwarden"],
+/* Account menu: no app download link, and the help link (Vaultwarden's GitHub) shows the version. */
 a[bitmenuitem][href="https://bitwarden.com/download/"] {
   display: none;
+}
+a[bitmenuitem][href="https://github.com/dani-garcia/vaultwarden"] .tw-truncate {
+  font-size: 0;
+}
+a[bitmenuitem][href="https://github.com/dani-garcia/vaultwarden"] .tw-truncate > bit-icon {
+  font-size: 0.875rem;
+}
+a[bitmenuitem][href="https://github.com/dani-garcia/vaultwarden"] .tw-truncate::after {
+  content: "\00a0Vaultwarden #{$vaultwarden-version}";
+  font-size: 0.875rem;
 }
 
 /* Each row is its own nested table, so columns only line up through one shared grid:
@@ -129,6 +148,20 @@ tr[appvaultcipherrow] div:has(> vault-item-copy-actions) button {
   font-size: 1rem;
   display: inline-block;
   line-height: 1.5rem;
+}
+/* Selected favourites or trash: a solid bar, so a filtered list is not mistaken for the full one. */
+[data-testid="filters-body"] .filter-option.active > .filter-buttons {
+  margin: 0.25rem -0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-bg-brand);
+}
+[data-testid="filters-body"] .filter-option.active > .filter-buttons .filter-button {
+  color: var(--color-fg-contrast);
+  font-weight: 700;
+}
+[data-testid="filters-body"] .filter-option.active .bwi-star::before {
+  content: "\f113";
 }
 [data-testid="filters-body"] > div:has(> bit-search) {
   margin-bottom: 1.75rem;
